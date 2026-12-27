@@ -2,46 +2,55 @@
 
 Installierbare Handy-App zur Seite [CommonGroundLabs/lp-bibliothek](https://github.com/CommonGroundLabs/lp-bibliothek):
 dieselbe Oberfläche (Cover-Flow, Glas-Wand, Raster, Setlisten, Gig-Modus, Vorschauen …), aber
-ohne Browser-Rahmen. Die App läuft **offline und ohne Rechner** – die Sammlung steckt entweder
-in der APK (eigener Build, ~215 MB) oder wird einmalig per QR-Code vom Rechner geholt
-(Release-APK, 13 MB).
+ohne Browser-Rahmen. Die App lädt die Sammlung **selbst von Discogs** (Benutzername + Personal
+Access Token eintragen) und läuft danach **offline und ohne Rechner**. Wer die Sammlung schon
+am Rechner hat, kann sie alternativ per QR-Code übernehmen – oder sie gleich in die APK
+einbauen (`build_apk.cmd` ohne Zusatz).
 
 <img src="assets/icon-only.png" alt="App-Icon" width="160">
 
 ## Installieren
 
 Fertige APK: [Releases](https://github.com/CommonGroundLabs/lp-bibliothek-android/releases/latest)
-→ `LP-Bibliothek-<Version>.apk` (aktuell 1.2). Datei aufs Handy kopieren, öffnen und „Installation
-aus unbekannten Quellen“ erlauben – oder per USB `adb install -r LP-Bibliothek-1.2.apk`.
+→ `LP-Bibliothek-<Version>.apk` (aktuell 1.3, ~13 MB). Datei aufs Handy kopieren, öffnen und
+„Installation aus unbekannten Quellen“ erlauben – oder per USB `adb install -r LP-Bibliothek-1.3.apk`.
 
-Diese Release-APK enthält keine Sammlung. Wer sie sofort eigenständig haben will (Sammlung,
-Cover, Vorschauen, Trivia, Lücken eingebaut, kein Rechner nötig), baut sie einmal selbst:
-`build_apk.cmd` ohne Zusatz (siehe „Selbst bauen“).
+### Erster Start: mit Discogs verbinden
 
-### Erster Start ohne eingebaute Daten: per QR-Code holen
+1. **In der App** Discogs-Benutzername und **Personal Access Token** eintragen (Token auf
+   [discogs.com/settings/developers](https://www.discogs.com/settings/developers) →
+   „Generate new token“) und **Sammlung laden** antippen.
+2. Die App holt Sammlung, Release-Details, Cover und dominante Farben direkt von der
+   Discogs-API – mit denselben Regeln wie `sync.py`: ein Request pro Sekunde, für 2700 Alben
+   rund eine Stunde. Der Fortschritt läuft mit, **Abbrechen** ist jederzeit möglich und beim
+   nächsten Start geht es dort weiter (Bestand wird wiederverwendet). Der Token bleibt auf dem
+   Gerät (lokaler App-Speicher), er geht nur an `api.discogs.com`.
+3. Danach läuft die App offline. **☰ → Daten aktualisieren → Von Discogs aktualisieren** holt
+   später nur Neues/Geändertes nach.
 
-1. **Auf dem Rechner** die Sammlung wie gewohnt aktualisieren (`sync.py`, optional
-   `sync_previews.py`, `sync_trivia.py`, `sync_gaps.py`) und den Server im Heimnetz freigeben:
-   im Unterordner `lp-bibliothek/` **`start_lan.cmd`** doppelklicken (bzw.
-   `python app_server.py --lan`).
-2. Im Browser auf dem Rechner **☰ → Aufs Handy (QR)** öffnen – dort steht der QR-Code mit der
-   Adresse (z. B. `http://192.168.178.30:8765/`).
-3. **In der App** **QR-Code scannen** antippen (Kamera einmal erlauben) und den Code anvisieren –
-   oder die Adresse eintippen und **Sammlung laden**. Beim ersten Holen fragt Android zusätzlich
-   nach „Geräte in der Nähe finden und anbinden“ – das ist die Android-17-Berechtigung
-   `ACCESS_LOCAL_NETWORK`, ohne die kein Zugriff ins Heimnetz geht.
-4. Die App holt `collection.json`, alle Cover und – falls vorhanden – `previews.json`,
-   `trivia.json`, `gaps.json` in den App-Speicher (`files/lpb`). 2700 Cover brauchen im WLAN
-   ein paar Minuten; danach ist sie offline.
+### Alternativ: Sammlung per QR-Code vom Rechner holen
 
-Jeder Webspace mit dem Ordner `web/` (HTTPS) geht als Quelle genauso. Später holt
-**☰ → Daten aktualisieren** Sammlung und Cover neu – nur was fehlt, die Adresse bleibt gespeichert.
-Die `/api`-Endpunkte des Servers (Discogs, Spotify) bleiben lokal erreichbar.
+1. Auf dem Rechner im Unterordner `lp-bibliothek/` **`start_lan.cmd`** starten (bzw.
+   `python app_server.py --lan`), im Browser **☰ → Aufs Handy (QR)** öffnen – dort steht der
+   QR-Code mit der Adresse (z. B. `http://192.168.178.30:8765/`). Android fragt beim ersten
+   Holen nach „Geräte in der Nähe finden und anbinden“ (Android-17-Berechtigung
+   `ACCESS_LOCAL_NETWORK`, ohne die kein Zugriff ins Heimnetz geht).
+2. In der App im Start-Bildschirm **Vom Rechner holen (QR)** → **QR-Code scannen** (Kamera
+   einmal erlauben) – oder die Adresse eintippen und **Sammlung laden**. Die App holt
+   `collection.json`, alle Cover und – falls vorhanden – `previews.json`, `trivia.json`,
+   `gaps.json` in den App-Speicher (`files/lpb`).
+3. Jeder Webspace mit dem Ordner `web/` (HTTPS) geht als Quelle genauso. Später: **☰ → Daten
+   aktualisieren** → Adresse/QR.
+
+Beide Wege landen im selben App-Speicher und lassen sich kombinieren (z. B. erst per QR die
+Sammlung + Vorschauen vom Rechner, danach neue Alben von Discogs). Die `/api`-Endpunkte des
+Rechners (Discogs, Spotify) bleiben lokal erreichbar.
 
 ## Was die App anders macht
 
-- **Kein lokaler Server:** Discogs verbinden/Sync, Vorschauen, Trivia und Lücken nachladen
-  sowie der Spotify-Export sind ausgeblendet; „Liste kopieren“ in der Setliste geht.
+- **Kein lokaler Server:** Vorschauen, Trivia und Lücken nachladen sowie der Spotify-Export
+  sind ausgeblendet; „Liste kopieren“ in der Setliste geht. Die Sammlung holt die App selbst –
+  von Discogs (eigener Sync in `web/discogs.js`) oder per QR vom Rechner.
 - **Zurück-Taste:** schließt erst Scanner, Detail, Setliste, Menü, Statistik, Lücken, Gig-Modus …
   und legt die App sonst in den Hintergrund (statt sie zu beenden).
 - **Randlos (edge-to-edge):** Kopfzeile, Panels, Setliste, Mini-Player, Dock und Gig-Modus
@@ -109,8 +118,9 @@ npx capacitor-assets generate --android --iconBackgroundColor "#0f0f13" --splash
 
 - Debug-APK (nicht für den Play Store signiert). Mit eingebauter Sammlung ~215 MB, mit geholter
   Sammlung belegt die App ~200 MB im App-Speicher.
-- Die Release-APK braucht beim ersten Laden eine Verbindung zum Server (Heimnetz oder Webspace);
-  danach offline. Die eigengebaute Variante braucht gar nichts.
+- Der Discogs-Sync in der App braucht Internet und etwa eine Stunde für 2700 Alben (ein Request
+  pro Sekunde, Discogs-Limit); danach offline. Vorschauen, Trivia und Lücken entstehen weiter am
+  Rechner (`sync_previews.py`, `sync_trivia.py`, `sync_gaps.py`) und kommen per QR-Update dazu.
 - Setlisten, BPM/Key und Tags liegen im App-Speicher (localStorage); für ein zweites Gerät
   die Setlisten-JSON exportieren und dort importieren.
 
