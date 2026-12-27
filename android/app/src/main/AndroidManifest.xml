@@ -35,4 +35,6 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Android 17: Zugriff aufs Heimnetz (eigener Rechner mit app_server.py) -->
     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+    <!-- QR-Code scannen (Kamera) fuer die Verbindung zum Rechner -->
+    <uses-permission android:name="android.permission.CAMERA" />
 </manifest>

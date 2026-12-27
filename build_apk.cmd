@@ -2,13 +2,17 @@
 rem Baut die Android-App (Debug-APK) aus der Web-Seite im Unterordner lp-bibliothek
 rem und legt sie als LP-Bibliothek.apk neben dieses Skript.
 rem
-rem Voraussetzung: Android Studio (JDK + Android-SDK), Node.js, Git.
+rem   build_apk.cmd            -> APK MIT Sammlung (laeuft sofort eigenstaendig, ~215 MB)
+rem   build_apk.cmd nodata     -> APK OHNE Daten (~13 MB); holt Sammlung und Cover per
+rem                               QR-Code/Adresse vom Server (lp-bibliothek: start_lan.cmd)
 rem
-rem Die Sammlung steckt NICHT in der APK: die App holt sie beim ersten Start vom
-rem Server (im Unterordner lp-bibliothek: start_lan.cmd bzw. python app_server.py --lan)
-rem und legt sie auf dem Handy ab. Die APK ist damit unabhaengig von den Daten.
+rem Voraussetzung: Android Studio (JDK + Android-SDK), Node.js, Git.
 setlocal enabledelayedexpansion
 cd /d "%~dp0"
+
+set "NODATA=0"
+if /i "%~1"=="nodata" set "NODATA=1"
+if /i "%~1"=="--nodata" set "NODATA=1"
 
 if not exist "lp-bibliothek\web\index.html" (
   echo Web-Seite fehlt - Submodul wird geholt ...
@@ -43,14 +47,25 @@ if not exist "android\local.properties" (
   echo SDK: !ANDROID_HOME!
 )
 
-echo.
-echo [1/4] Web-Dateien sammeln (ohne Sammlungsdaten) ...
-if exist "web" rmdir /s /q "web"
-mkdir "web\fonts"
-for %%F in (index.html style.css app.js favicon.png apple-touch-icon.png) do (
-  copy /Y "lp-bibliothek\web\%%F" "web\%%F" >nul || exit /b 1
+if "!NODATA!"=="0" if not exist "lp-bibliothek\web\collection.json" (
+  echo Hinweis: lp-bibliothek\web\collection.json fehlt - es entsteht eine APK ohne Sammlung.
+  echo          Fuer eine eigenstaendige App vorher im Ordner lp-bibliothek "python sync.py" ausfuehren.
 )
-copy /Y "lp-bibliothek\web\fonts\*" "web\fonts\" >nul || exit /b 1
+
+echo.
+if "!NODATA!"=="1" (
+  echo [1/4] Web-Dateien sammeln - ohne Sammlungsdaten ...
+  if exist "web" rmdir /s /q "web"
+  robocopy "lp-bibliothek\web" "web" /E /NFL /NDL /NJH /NJS /NP /XD covers /XF collection.json previews.json trivia.json gaps.json gaps_cache.json trivia_cache.json >nul
+) else (
+  echo [1/4] Web-Dateien sammeln - mit Sammlung und Covern ...
+  if exist "web" rmdir /s /q "web"
+  robocopy "lp-bibliothek\web" "web" /E /NFL /NDL /NJH /NJS /NP /XF gaps_cache.json trivia_cache.json collection.json.tmp >nul
+)
+if errorlevel 8 (
+  echo Kopieren der Web-Dateien fehlgeschlagen.
+  exit /b 1
+)
 
 echo [2/4] Web-Dateien in das Android-Projekt kopieren ...
 call npx cap sync android || exit /b 1
@@ -63,7 +78,8 @@ cd ..
 echo [4/4] APK ablegen ...
 copy /Y "android\app\build\outputs\apk\debug\app-debug.apk" "LP-Bibliothek.apk" >nul || exit /b 1
 for %%F in ("LP-Bibliothek.apk") do echo Fertig: %%~fF (%%~zF Bytes)
+if "!NODATA!"=="1" echo Diese APK enthaelt keine Daten: beim ersten Start QR-Code am Rechner scannen oder Adresse eintragen.
+if "!NODATA!"=="0" echo Die Sammlung ist eingebaut - die App laeuft ohne Rechner; Neues holt sie spaeter per QR-Code/Adresse.
 echo Installieren per USB-Kabel:  adb install -r LP-Bibliothek.apk
 echo Oder die Datei aufs Handy kopieren und dort oeffnen (Installation aus unbekannten Quellen erlauben).
-echo Die App holt Sammlung und Cover beim ersten Start vom Server (dort die Adresse eintragen).
 endlocal
