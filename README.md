@@ -11,8 +11,8 @@ dem Gerät ab. Danach läuft sie komplett offline.
 ## Installieren
 
 Fertige APK: [Releases](https://github.com/CommonGroundLabs/lp-bibliothek-android/releases/latest)
-→ `LP-Bibliothek.apk`. Datei aufs Handy kopieren, öffnen und „Installation aus unbekannten
-Quellen“ erlauben – oder per USB `adb install -r LP-Bibliothek.apk`.
+→ `LP-Bibliothek-<Version>.apk` (aktuell 1.1). Datei aufs Handy kopieren, öffnen und „Installation
+aus unbekannten Quellen“ erlauben – oder per USB `adb install -r LP-Bibliothek-1.1.apk`.
 
 ### Beim ersten Start: Sammlung holen
 
