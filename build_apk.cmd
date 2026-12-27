@@ -4,11 +4,9 @@ rem und legt sie als LP-Bibliothek.apk neben dieses Skript.
 rem
 rem Voraussetzung: Android Studio (JDK + Android-SDK), Node.js, Git.
 rem
-rem Sammlung vorher im Unterordner lp-bibliothek aktualisieren:
-rem   python sync.py            Sammlung + Cover
-rem   python sync_previews.py   30-Sekunden-Vorschauen (optional)
-rem   python sync_trivia.py     Wikipedia-Trivia (optional)
-rem   python sync_gaps.py       Luecken-Analyse (optional, braucht Discogs-Token)
+rem Die Sammlung steckt NICHT in der APK: die App holt sie beim ersten Start vom
+rem Server (im Unterordner lp-bibliothek: start_lan.cmd bzw. python app_server.py --lan)
+rem und legt sie auf dem Handy ab. Die APK ist damit unabhaengig von den Daten.
 setlocal enabledelayedexpansion
 cd /d "%~dp0"
 
@@ -45,23 +43,27 @@ if not exist "android\local.properties" (
   echo SDK: !ANDROID_HOME!
 )
 
-if not exist "lp-bibliothek\web\collection.json" (
-  echo Hinweis: lp-bibliothek\web\collection.json fehlt - die App startet ohne Sammlung.
-  echo          Vorher im Ordner lp-bibliothek "python sync.py" ausfuehren.
-)
-
 echo.
-echo [1/3] Web-Dateien in das Android-Projekt kopieren ...
+echo [1/4] Web-Dateien sammeln (ohne Sammlungsdaten) ...
+if exist "web" rmdir /s /q "web"
+mkdir "web\fonts"
+for %%F in (index.html style.css app.js favicon.png apple-touch-icon.png) do (
+  copy /Y "lp-bibliothek\web\%%F" "web\%%F" >nul || exit /b 1
+)
+copy /Y "lp-bibliothek\web\fonts\*" "web\fonts\" >nul || exit /b 1
+
+echo [2/4] Web-Dateien in das Android-Projekt kopieren ...
 call npx cap sync android || exit /b 1
 
-echo [2/3] APK bauen (Gradle) ...
+echo [3/4] APK bauen (Gradle) ...
 cd android
 call .\gradlew.bat assembleDebug || exit /b 1
 cd ..
 
-echo [3/3] APK ablegen ...
+echo [4/4] APK ablegen ...
 copy /Y "android\app\build\outputs\apk\debug\app-debug.apk" "LP-Bibliothek.apk" >nul || exit /b 1
 for %%F in ("LP-Bibliothek.apk") do echo Fertig: %%~fF (%%~zF Bytes)
 echo Installieren per USB-Kabel:  adb install -r LP-Bibliothek.apk
 echo Oder die Datei aufs Handy kopieren und dort oeffnen (Installation aus unbekannten Quellen erlauben).
+echo Die App holt Sammlung und Cover beim ersten Start vom Server (dort die Adresse eintragen).
 endlocal

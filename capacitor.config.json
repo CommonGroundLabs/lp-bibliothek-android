@@ -1,7 +1,7 @@
 {
   "appId": "de.commongroundlabs.lpbibliothek",
-  "appName": "LP Bibliothek",
-  "webDir": "lp-bibliothek/web",
+  "appName": "LP · Bibliothek",
+  "webDir": "web",
   "android": {
     "backgroundColor": "#101012",
     "webContentsDebuggingEnabled": true

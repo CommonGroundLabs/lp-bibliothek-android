@@ -3,6 +3,7 @@ node_modules/
 
 # Build-Ausgaben
 *.apk
+web/
 .android-build-tmp/
 android/.gradle/
 android/build/

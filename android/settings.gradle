@@ -1,3 +1,16 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+    }
+}
+
+// Die Capacitor-Plugins (@capacitor/filesystem u. a.) verlangen eine Java-21-Toolchain.
+// Der Resolver holt sie bei Bedarf automatisch (nach ~/.gradle/jdks), auch wenn nur das
+// JDK der aktuellen Android Studio dabei ist.
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
 include ':app'
 
 apply from: 'capacitor.settings.gradle'
