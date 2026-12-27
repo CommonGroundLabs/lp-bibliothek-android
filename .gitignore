@@ -1,0 +1,17 @@
+# Abhaengigkeiten
+node_modules/
+
+# Build-Ausgaben
+*.apk
+.android-build-tmp/
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/
+android/local.properties
+
+# Stand / Logs
+.version
+*.log
+.DS_Store
+Thumbs.db

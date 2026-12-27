@@ -1,0 +1,19 @@
+{
+  "name": "lp-bibliothek-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LP · Bibliothek als Android-App (Capacitor-Wrapper um die statische Seite im Submodul lp-bibliothek)",
+  "scripts": {
+    "sync": "cap sync android",
+    "icons": "python dev/make_icons.py && capacitor-assets generate --android --iconBackgroundColor \"#0f0f13\" --splashBackgroundColor \"#0f0f13\""
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.0",
+    "@capacitor/core": "^9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.1"
+  }
+}
