@@ -12,8 +12,8 @@ einbauen (`build_apk.cmd` ohne Zusatz).
 ## Installieren
 
 Fertige APK: [Releases](https://github.com/CommonGroundLabs/lp-bibliothek-android/releases/latest)
-→ `LP-Bibliothek-<Version>.apk` (aktuell 1.3, ~13 MB). Datei aufs Handy kopieren, öffnen und
-„Installation aus unbekannten Quellen“ erlauben – oder per USB `adb install -r LP-Bibliothek-1.3.apk`.
+→ `LP-Bibliothek-<Version>.apk` (aktuell 1.4, ~13 MB). Datei aufs Handy kopieren, öffnen und
+„Installation aus unbekannten Quellen“ erlauben – oder per USB `adb install -r LP-Bibliothek-1.4.apk`.
 
 ### Erster Start: mit Discogs verbinden
 
