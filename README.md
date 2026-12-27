@@ -12,8 +12,8 @@ einbauen (`build_apk.cmd` ohne Zusatz).
 ## Installieren
 
 Fertige APK: [Releases](https://github.com/CommonGroundLabs/lp-bibliothek-android/releases/latest)
-→ `LP-Bibliothek-<Version>.apk` (aktuell 1.4, ~13 MB). Datei aufs Handy kopieren, öffnen und
-„Installation aus unbekannten Quellen“ erlauben – oder per USB `adb install -r LP-Bibliothek-1.4.apk`.
+→ `LP-Bibliothek-<Version>.apk` (aktuell 1.5, ~13 MB). Datei aufs Handy kopieren, öffnen und
+„Installation aus unbekannten Quellen“ erlauben – oder per USB `adb install -r LP-Bibliothek-1.5.apk`.
 
 ### Erster Start: mit Discogs verbinden
 
@@ -57,6 +57,10 @@ Rechners (Discogs, Spotify) bleiben lokal erreichbar.
   halten Abstand zu Status- und Navigationsleiste (`env(safe-area-inset-*)`); Uhr/Akku in der
   Statusleiste folgen dem Hell/Dunkel-Modus der App (`SystemBars.setStyle`).
 - **Links** (Discogs, YouTube, Wikipedia, Lücken-Cover) öffnen im Browser.
+- **Kopfzeile fürs Handy:** Die zweite Zeile füllt die Breite; Filter, Sortierung, Setliste
+  und die drei Ansichts-Knöpfe (Cover-Flow / Raster / Glas) sind groß genug für den Daumen
+  (44 px hoch, der Ansichts-Umschalter wächst mit der Displaybreite mit). Der Eintrag
+  „Vollbild“ im ☰-Menü ist in der App ausgeblendet – dort gibt es ohnehin kein Fenster.
 - **Schrift lokal:** Inter liegt in `web/fonts/`, das Aussehen ist offline identisch.
 
 ## Selbst bauen
