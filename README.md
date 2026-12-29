@@ -12,8 +12,8 @@ einbauen (`build_apk.cmd` ohne Zusatz).
 ## Installieren
 
 Fertige APK: [Releases](https://github.com/CommonGroundLabs/lp-bibliothek-android/releases/latest)
-→ `LP-Bibliothek-<Version>.apk` (aktuell 1.5, ~13 MB). Datei aufs Handy kopieren, öffnen und
-„Installation aus unbekannten Quellen“ erlauben – oder per USB `adb install -r LP-Bibliothek-1.5.apk`.
+→ `LP-Bibliothek-<Version>.apk` (aktuell 2.0, ~13 MB). Datei aufs Handy kopieren, öffnen und
+„Installation aus unbekannten Quellen“ erlauben – oder per USB `adb install -r LP-Bibliothek-2.0.apk`.
 
 ### Erster Start: mit Discogs verbinden
 
@@ -100,7 +100,7 @@ lp-bibliothek-android/
 ├─ build_apk.cmd            # Staging + npx cap sync + Gradle + APK ablegen (optional "nodata")
 ├─ capacitor.config.json    # App-ID, Name, webDir = web (Staging), SystemBars
 ├─ package.json             # Capacitor 9, @capacitor/app, @capacitor/filesystem, @capacitor/assets
-├─ VERSION                  # Version der App (1.2 …), unabhaengig von der Seite
+├─ VERSION                  # Version der App (2.0) – gleich wie Seite und Desktop-Programm
 ├─ web/                     # Staging: wird beim Bauen aus lp-bibliothek/web gefuellt (gitignoriert)
 └─ lp-bibliothek/           # Submodul: Seite + lokale Sammlungsdaten
 ```
